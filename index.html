@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>奪島行動 台北港開放戰場</title>
+<meta name="claude:search" content="奪島行動：2032 年第三次世界大戰背景的寫實第一人稱射擊開放戰場。台北港有碼頭、貨櫃場、三號倉庫、卸貨區四個據點，兩邊 AI 士兵會一直打下去，沒有時間限制。可以自由探索、佔領、撿彈藥、升等級，也能比較 WebGL 和 WebGPU 哪個順。故事純屬虛構。">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{color-scheme:dark;--ink:#eef1f2;--warm:#ffb46a;--hot:#ff5a3c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#0d1114;color:var(--ink);font:16px/1.5 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;touch-action:none;overscroll-behavior:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+[hidden]{display:none!important}
+button{font:inherit;color:var(--ink);border:0;background:none;padding:0;touch-action:none}
+#hud{position:fixed;inset:0;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#vig,#arc,#cross,#mark,#chips,#info,#hpw,#stick,#perf,#mm{pointer-events:none}
+#zone{position:fixed;left:0;top:18%;bottom:0;width:42%;pointer-events:auto;touch-action:none}
+#look{position:fixed;right:0;top:0;bottom:0;width:58%;pointer-events:auto;touch-action:none}
+#stick{position:fixed;left:calc(max(26px,env(safe-area-inset-left)) + 62px);bottom:calc(max(20px,env(safe-area-inset-bottom)) + 62px);width:124px;height:124px;margin:-62px;border-radius:50%;border:1.5px solid #ffffff40;background:#0c12164d;transform:translate(0,0)}
+#knob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:#e8eef04d;border:1.5px solid #ffffff8c}
+#stick::before{content:"跑";position:absolute;left:0;right:0;top:6px;text-align:center;font-size:13px;color:#ffffffa6}
+.b{position:fixed;border-radius:50%;display:grid;place-items:center;pointer-events:auto;background:#0c12166b;border:1.5px solid #ffffff59;font-size:15px;font-weight:600;text-shadow:0 1px 3px #000a}
+.b.on{background:#ffb46a66;border-color:var(--warm)}.b.act{background:#ffffff38}
+.b svg{width:52%;height:52%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fire{width:88px;height:88px;right:calc(max(22px,env(safe-area-inset-right)) + 58px);bottom:calc(max(18px,env(safe-area-inset-bottom)) + 52px);background:#a8321c80;border-color:#ff9a7acc}#fire.act{background:#ff5a3cb3}
+#aim{width:64px;height:64px;right:max(14px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 146px)}
+#reload{width:58px;height:58px;right:calc(max(22px,env(safe-area-inset-right)) + 158px);bottom:calc(max(14px,env(safe-area-inset-bottom)) + 28px)}
+#crouch{width:58px;height:58px;right:max(12px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom))}
+#cross{position:fixed;left:50%;top:50%;width:0;height:0;transition:opacity .12s}
+#cross i{position:absolute;background:#fff;box-shadow:0 0 2px #000c}#cross i:nth-child(-n+2){width:9px;height:2px;top:-1px}#cross i:nth-child(n+3){width:2px;height:9px;left:-1px}
+#cross.t i{background:var(--hot)}
+#mark{position:fixed;left:50%;top:50%;width:34px;height:34px;margin:-17px;opacity:0}#mark svg{width:100%;height:100%;stroke:#fff;stroke-width:3;filter:drop-shadow(0 0 2px #000)}#mark.k svg{stroke:var(--hot)}
+#info{position:absolute;right:calc(max(20px,env(safe-area-inset-right)) + 4px);top:max(12px,env(safe-area-inset-top));text-align:right;text-shadow:0 1px 4px #000c}
+#ammo{font-size:30px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}#ammo small{font-size:16px;font-weight:500;opacity:.75}#ammo.low{color:#ff8a5e}
+#hpw{position:absolute;left:50%;bottom:max(12px,env(safe-area-inset-bottom));width:min(220px,30vw);height:6px;margin-left:calc(min(220px,30vw)/-2);background:#0008;border-radius:3px;overflow:hidden}#hp{height:100%;width:100%;background:#dfe7ea;transform-origin:left}
+#chips{display:flex;gap:5px;align-items:center;pointer-events:none}
+.chip{position:relative;overflow:hidden;font-size:12px;line-height:22px;padding:0 8px;border-radius:12px;background:#0c1216a6;border:1px solid #ffffff4d;white-space:nowrap}.chip u{position:absolute;left:0;top:0;bottom:0;background:#2f86e8;opacity:.55}.chip::before{content:"";position:absolute;inset:0;background:#d9472b;opacity:.5}.chip span{position:relative;text-shadow:0 1px 2px #000}.chip.a{border-color:#7dbcff}.chip.b{border-color:#ff8d75}.chip.hot{animation:hot 1s ease-in-out infinite alternate}@keyframes hot{to{border-color:#fff}}
+#capw{position:absolute;left:50%;top:calc(max(10px,env(safe-area-inset-top)) + 34px);transform:translateX(-50%);width:230px;text-align:center;font-size:13px;text-shadow:0 1px 3px #000}#capb{height:5px;border-radius:3px;background:#d9472b;overflow:hidden;margin-top:3px}#capf{height:100%;background:#2f86e8}
+#mm{position:absolute;left:max(14px,env(safe-area-inset-left));top:calc(max(10px,env(safe-area-inset-top)) + 46px);width:104px;height:104px;border-radius:50%;border:1.5px solid #ffffff59;pointer-events:none}
+.mk{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none}.mk i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;transform:rotate(45deg);border:2px solid #fff;background:#8b979f80}.mk.a i{border-color:#7dbcff;background:#2f86e899}.mk.b i{border-color:#ff8d75;background:#d9472b99}.mk span{position:absolute;left:-60px;top:10px;width:120px;text-align:center;font-size:11px;text-shadow:0 1px 3px #000,0 0 2px #000}
+#feed{position:absolute;right:calc(max(20px,env(safe-area-inset-right)) + 4px);top:calc(max(12px,env(safe-area-inset-top)) + 40px);text-align:right;font-size:13px;color:#ffd9a0;text-shadow:0 1px 3px #000}
+#note{position:absolute;left:50%;top:60%;transform:translateX(-50%);font-size:14px;background:#0c1216b3;border-radius:12px;padding:3px 14px;white-space:nowrap}
+#lvw{position:absolute;left:50%;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 11px);width:min(220px,30vw);margin-left:calc(min(220px,30vw)/-2);display:flex;align-items:center;gap:8px;font-size:12px;text-shadow:0 1px 3px #000;pointer-events:none}#lvw div{flex:1;height:3px;border-radius:2px;background:#0008;overflow:hidden}#xpf{display:block;height:100%;width:0;background:var(--warm)}
+#mapv{position:fixed;inset:0;background:#0b1013e6;pointer-events:auto;z-index:4;display:grid;place-items:center}#mc{width:min(94vw,calc(86vh*2.2));height:min(82vh,calc(94vw/2.2))}#quit{position:absolute;right:max(16px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));height:40px;padding:0 18px;border-radius:20px;background:#ffffff1f;font-size:15px}#mapv p{position:absolute;bottom:max(8px,env(safe-area-inset-bottom));margin:0;font-size:13px;color:#aeb8bd}
+#dep{background:#090d10d9;display:grid;grid-template:auto auto auto 1fr/minmax(236px,34%) 1fr;gap:10px 22px;align-content:stretch;padding-top:max(18px,env(safe-area-inset-top));padding-bottom:max(18px,env(safe-area-inset-bottom))}#dep h1{font-size:clamp(24px,4.4vw,34px)}#dep p{font-size:14px;grid-column:1}#bm{display:block;grid-column:2;grid-row:1/5;width:100%;height:100%;min-height:0}#ent{display:grid;grid-template-columns:1fr 1fr;gap:8px;grid-column:1}#back{align-self:end}#ent.off{opacity:.45;pointer-events:none}.pt{pointer-events:auto;touch-action:manipulation;display:grid;gap:0;text-align:left;padding:7px 14px;border-radius:12px;background:#2f86e8;min-width:104px;font-size:15px}.pt i{font-style:normal;font-size:12px;opacity:.85}.pt:disabled{background:#ffffff14;color:#8d989e}
+#bt.good{color:#a9d4ff}#bt.bad{color:#ffa48f}#bt.up{color:#ffd58c}#bn{position:fixed;left:0;right:0;top:max(14px,env(safe-area-inset-top));text-align:center;pointer-events:none}#bn span{background:#0c1216cc;border-radius:16px;padding:6px 18px;font-size:16px}
+#cmpbox{font-size:14px;color:#d3dadd;display:grid;gap:2px;max-width:34em}#cmpbox b{color:var(--ink)}#cw{color:#ffd9b0}
+#vig{position:fixed;inset:0;opacity:0;background:radial-gradient(ellipse at center,#0000 45%,#7a1206b3 100%)}
+#arc{position:fixed;left:50%;top:50%;width:220px;height:220px;margin:-110px;opacity:0}#arc svg{width:100%;height:100%;fill:none;stroke:#ff4a2c;stroke-width:7;stroke-linecap:round}
+#tools{position:absolute;left:max(14px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));display:flex;gap:6px}
+#tools button{pointer-events:auto;min-width:44px;height:36px;padding:0 9px;border-radius:18px;background:#0c121680;border:1px solid #ffffff40;font-size:13px;white-space:nowrap}
+#tools button[aria-pressed=true]{border-color:var(--warm);color:#ffd9b0}
+#perf{position:absolute;display:grid;grid-template-columns:auto auto;gap:2px 12px;align-items:center;left:max(14px,env(safe-area-inset-left));top:calc(max(10px,env(safe-area-inset-top)) + 156px);margin:0;font:12px/1.45 ui-monospace,Menlo,monospace;background:#0009;padding:8px 10px;border-radius:8px;white-space:pre}
+#perf b{font-size:38px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}#perf b.ok{color:#8fe0a8}#perf b.mid{color:#ffd27a}#perf b.bad{color:#ff8a6a}#perf i{font-style:normal;font-size:12px;opacity:.8;display:block;margin-top:3px}
+#ban{position:fixed;left:0;right:0;top:27%;text-align:center;pointer-events:none;opacity:0;text-shadow:0 2px 12px #000c}#bt{font-size:clamp(24px,4.4vw,38px);font-weight:800;letter-spacing:.06em}#bs{font-size:15px;opacity:.85}#ban.go2{animation:ban 3.4s ease both}@keyframes ban{0%{opacity:0;transform:translateY(8px)}10%,74%{opacity:1;transform:none}100%{opacity:0}}
+#ld2{position:fixed;left:50%;bottom:26%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;background:#0c1216cc;border-radius:18px;padding:8px 16px;font-size:15px}#ld2 button{pointer-events:auto;color:var(--warm);font-weight:600}
+.row{display:flex;gap:12px;flex-wrap:wrap}.go.sub{background:#ffffff1f;color:var(--ink)}.pane small{color:#9fa9ae;font-size:13px}.pane p#ef{color:#ffd9b0;font-size:15px}.pane p#ef:empty{display:none}
+.pane{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:safe flex-end;gap:12px;padding:max(24px,env(safe-area-inset-top)) max(34px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(34px,env(safe-area-inset-left));background:linear-gradient(90deg,#090d10e6 0,#090d1099 46%,#090d1000 82%);touch-action:pan-y;overflow-y:auto}
+.pane h1{font-size:clamp(32px,6.4vw,52px);line-height:1.05;margin:0;font-weight:800;letter-spacing:.02em}.pane p{margin:0;max-width:25em;color:#d3dadd}
+.pane ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:auto 1fr;gap:3px 14px;max-width:26em;font-size:15px}.pane li{display:contents}.pane li b{color:var(--warm);font-weight:600}
+.go{flex:none;align-self:flex-start;height:50px;padding:0 28px;border-radius:27px;background:var(--warm);color:#1a0f05;font-weight:700;font-size:17px;pointer-events:auto;touch-action:manipulation;cursor:pointer}
+#load{position:fixed;inset:0;display:grid;place-content:center;gap:14px;background:#0d1114;text-align:center;z-index:9}#bar{width:min(300px,70vw);height:4px;background:#ffffff26;border-radius:2px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--warm)}
+#msg{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;background:#0d1114f2;z-index:10;padding:28px;text-align:center}#msg p{max-width:22em;margin:0}
+:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
+@media (orientation:portrait){.pane{background:linear-gradient(0deg,#090d10f2 0,#090d10b3 55%,#090d1000 100%)}#zone{top:45%}#tools{flex-wrap:wrap;right:110px}#dep{grid-template:auto auto auto 1fr auto/1fr}#bm{grid-column:1;grid-row:4}#ent{grid-template-columns:1fr 1fr}#capw{top:calc(max(10px,env(safe-area-inset-top)) + 80px)}#mm{top:calc(max(10px,env(safe-area-inset-top)) + 84px)}#feed{top:calc(max(12px,env(safe-area-inset-top)) + 110px)}#lvw{bottom:calc(max(20px,env(safe-area-inset-bottom)) + 246px)}#hpw{bottom:calc(max(20px,env(safe-area-inset-bottom)) + 236px)}}
+@media (hover:hover) and (pointer:fine){.b,#stick{opacity:.35}}
+</style></head><body>
+<canvas id="c" aria-label="遊戲畫面"></canvas>
+<div id="hud" hidden><div id="vig"></div><div id="arc"><svg viewBox="0 0 220 220"><path d="M78 16a100 100 0 0 1 64 0"/></svg></div>
+<div id="zone"></div><div id="look"></div><div id="stick"><div id="knob"></div></div>
+<div id="cross"><i></i><i></i><i></i><i></i></div><div id="mark"><svg viewBox="0 0 34 34"><path d="M4 4l8 8M30 4l-8 8M4 30l8-8M30 30l-8-8"/></svg></div>
+<div id="mks"></div><div id="capw" hidden><span id="capt"></span><div id="capb"><div id="capf"></div></div></div><canvas id="mm" aria-label="小地圖"></canvas><div id="feed" aria-live="off"></div><div id="note" hidden></div><div id="lvw"><span id="lv"></span><div><i id="xpf"></i></div></div><div id="ban"><div id="bt"></div><div id="bs"></div></div><div id="ld2" hidden><span></span><button id="ldr" hidden>再試一次</button></div><div id="info"><div id="ammo"></div></div><div id="hpw"><div id="hp"></div></div>
+<button class="b" id="fire" aria-label="開火"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></svg></button>
+<button class="b" id="aim">開鏡</button><button class="b" id="reload">換彈</button><button class="b" id="crouch">蹲下</button>
+<div id="tools"><button id="auto" aria-pressed="false">自動開火</button><button id="snd" aria-pressed="true">聲音</button><button id="mapb">地圖</button><button id="show" aria-pressed="false">效能</button><div id="chips"></div></div><div id="perf" hidden><div><b id="fps">–</b><i>每秒張數</i></div><span id="pt">測量中</span></div></div>
+<div class="pane" id="menu" hidden><h1>奪島行動</h1><p>2032 年，登陸部隊打進新北八里的台北港，你是台灣守軍。沒有關卡，也沒有時間限制。</p><ul><li><b>左邊拖曳</b><span>走路，推到底會跑</span></li><li><b>右邊拖曳</b><span>瞄準</span></li><li><b>站進據點</b><span>我方人多就會慢慢佔下來</span></li><li><b>彈藥</b><span>走過去就撿，倒下的士兵也會掉</span></li><li><b>紅臂帶</b><span>敵人；頭上有藍點的是隊友</span></li></ul><div class="row"><button class="go" id="go">進入戰場</button><button class="go sub" id="cmpb">比較哪個順</button><button class="go sub" id="swap"></button></div><div id="cmpbox" hidden><span><b>WebGL</b>　<span id="cgl"></span></span><span><b>WebGPU</b>　<span id="cgp"></span></span><span id="cw"></span></div><small>現在用 <span id="api"></span>。港口的配置是自己設計的，不是真實港區圖；故事和部隊都是虛構的。</small></div>
+<div class="pane" id="dep" hidden><h1 id="dt"></h1><p id="ds"></p><canvas id="bm" aria-label="戰場地圖"></canvas><div id="ent"></div><button class="go sub" id="back" style="height:40px;font-size:15px;padding:0 20px">回主畫面</button></div>
+<div id="mapv" hidden><canvas id="mc"></canvas><p>點一下關閉　藍色是我方，紅色是看得到的敵人，黃點是彈藥</p><button id="quit">離開戰場</button></div>
+<div id="bn" hidden><span id="bnt"></span></div>
+<div id="load"><div>載入中</div><div id="bar"><i></i></div></div>
+<div id="msg" hidden role="alert"><p id="mt"></p><button class="go" id="again" style="align-self:center">重新載入</button><button class="go sub" id="useGL" hidden style="align-self:center">改用 WebGL 版</button></div>
+<script src="boot.js"></script></body></html>
